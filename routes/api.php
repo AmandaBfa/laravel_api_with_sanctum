@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\ClientController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+// end point? 
 Route::get('/status', function () {
     return response()->json(
         [
@@ -12,3 +14,6 @@ Route::get('/status', function () {
         200
     );
 });
+
+// cria vários endpoints de uma vez (seguindo o padrão RESTful). O Laravel gera automaticamente as rotas ligadas ao seu ClientController.
+Route::apiResource('clients', ClientController::class);
