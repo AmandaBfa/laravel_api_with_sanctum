@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Client;
 use Illuminate\Http\Request;
 
+//é um Resource Controller no Laravel.
+// um estrutura criado, que tem como padrão, na qual é a estrutura mais usada em APIs e CRUDs e vc mesmo implementa a logica de cada um  
 class ClientController extends Controller
 {
     /**
@@ -14,6 +16,7 @@ class ClientController extends Controller
     {
         // return all clients in the database
         return response()->json(Client::all(), 200);
+        // Esse return pega todos os clientes do banco com Eloquent e devolve em formato JSON, junto com o status HTTP 200 OK → que é a resposta do seu endpoint GET /api/clients.
     }
 
     /**
@@ -21,7 +24,24 @@ class ClientController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // validate the request
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:clients',
+            'phone' => 'required',
+        ]);
+
+        // se tudo ocorrer normal, add a new client to the database
+        $client = Client::create($request->all());
+
+        // devolver uma resposta de sucesso
+        return response()->json(
+            [
+                'message' => 'Client created successfully',
+                'data' => $client,
+            ],
+            200
+        );
     }
 
     /**

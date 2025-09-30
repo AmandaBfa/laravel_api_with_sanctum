@@ -4,7 +4,7 @@ use App\Http\Controllers\ClientController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// end point? 
+// end point: Quando o cliente chamar http://seu-dominio/api/status, o Laravel vai executar essa função anônima e retornar o JSON com o status da API.
 Route::get('/status', function () {
     return response()->json(
         [
@@ -15,5 +15,5 @@ Route::get('/status', function () {
     );
 });
 
-// cria vários endpoints de uma vez (seguindo o padrão RESTful). O Laravel gera automaticamente as rotas ligadas ao seu ClientController.
+// cria vários endpoints de uma vez (seguindo o padrão RESTful -> get, post, get, put/patch, delete). O Laravel gera automaticamente as rotas ligadas ao seu ClientController.
 Route::apiResource('clients', ClientController::class);
