@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -17,3 +18,6 @@ Route::get('/status', function () {
 
 // cria vários endpoints de uma vez (seguindo o padrão RESTful -> get, post, get, put/patch, delete). O Laravel gera automaticamente as rotas ligadas ao seu ClientController.
 Route::apiResource('clients', ClientController::class);
+
+// auth routes
+Route::post('/login', [AuthController::class, 'login']);
