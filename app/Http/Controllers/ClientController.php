@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Services\ApiResponse;
 use Illuminate\Http\Request;
 
 //é um Resource Controller no Laravel.
@@ -15,8 +16,11 @@ class ClientController extends Controller
     public function index()
     {
         // return all clients in the database
-        return response()->json(Client::all(), 200);
+        // return response()->json(Client::all(), 200);
         // Esse return pega todos os clientes do banco com Eloquent e devolve em formato JSON, junto com o status HTTP 200 OK → que é a resposta do seu endpoint GET /api/clients.
+
+        // começa a usar esse:
+        return ApiResponse::success(Client::all());
     }
 
     /**
@@ -35,13 +39,8 @@ class ClientController extends Controller
         $client = Client::create($request->all());
 
         // devolver uma resposta de sucesso
-        return response()->json(
-            [
-                'message' => 'Client created successfully',
-                'data' => $client,
-            ],
-            200
-        );
+        // return response()->json(['message' => 'Client created successfully','data' => $client,], 200);
+        return ApiResponse::success($client);
     }
 
     /**
@@ -54,10 +53,12 @@ class ClientController extends Controller
 
         // return a response
         if ($client) {
-            return response()->json($client, 200);
+            return ApiResponse::success($client);
+            // return response()->json($client, 200);
             // cria uma responsta JSON com os dados do cliente e o codigo 200 (OK)
         } else {
-            return response()->json(['message' => 'Client not found'], 404);
+            return ApiResponse::error('Client not found');
+            // return response()->json(['message' => 'Client not found'], 404);
             // retorna uma mensagem de erro com o status 404 (Not Found)
         }
     }
@@ -78,15 +79,11 @@ class ClientController extends Controller
         $client = Client::find($id);
         if ($client) {
             $client->update($request->all());
-            return response()->json(
-                [
-                    'message' => 'Client update successfully',
-                    'data' => $client
-                ],
-                200
-            );
+            return ApiResponse::success($client);
+            // return response()->json(['message' => 'Client update successfully', 'data' => $client], 200);
         } else {
-            return response()->json(['message' => 'Client not found'], 404);
+            return ApiResponse::error('Client not found');
+            // return response()->json(['message' => 'Client not found'], 404);
         }
     }
 
@@ -100,14 +97,11 @@ class ClientController extends Controller
 
         if ($client) {
             $client->delete();
-            return response()->json(
-                [
-                    'message' => 'Client deleted successfully',
-                ],
-                200
-            );
+            return ApiResponse::success('Client deleted successfully');
+            // return response()->json(['message' => 'Client deleted successfully',], 200);
         } else {
-            return response()->json(['message' => 'Client not found'], 404);
+            return ApiResponse::error('Client not found');
+            // return response()->json(['message' => 'Client not found'], 404);
         }
     }
 }
