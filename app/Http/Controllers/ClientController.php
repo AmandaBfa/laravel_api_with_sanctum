@@ -15,11 +15,12 @@ class ClientController extends Controller
      */
     public function index()
     {
-        // return all clients in the database
-        // return response()->json(Client::all(), 200);
-        // Esse return pega todos os clientes do banco com Eloquent e devolve em formato JSON, junto com o status HTTP 200 OK → que é a resposta do seu endpoint GET /api/clients.
+        // check if the token allows this result
+        if (!auth()->user()->tokenCan('clients:list')) {
+            return ApiResponse::error('Access denied', 401);
+        }
 
-        // começa a usar esse:
+        // return all clients in the database
         return ApiResponse::success(Client::all());
     }
 
@@ -48,18 +49,19 @@ class ClientController extends Controller
      */
     public function show(string $id)
     {
+        // check if the token allows this result
+        if (!auth()->user()->tokenCan('clients:detail')) {
+            return ApiResponse::error('Access denied', 401);
+        }
+
         // show client details
         $client = Client::find($id);
 
         // return a response
         if ($client) {
             return ApiResponse::success($client);
-            // return response()->json($client, 200);
-            // cria uma responsta JSON com os dados do cliente e o codigo 200 (OK)
         } else {
             return ApiResponse::error('Client not found');
-            // return response()->json(['message' => 'Client not found'], 404);
-            // retorna uma mensagem de erro com o status 404 (Not Found)
         }
     }
 
