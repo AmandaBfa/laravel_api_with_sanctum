@@ -42,4 +42,24 @@ class AuthController extends Controller
         );
         // return response()->json(['token' => $token ]);
     }
+
+    public function logout(Request $request)
+    {
+        // $request->user()->tokens()->delete();
+        // return ApiResponse::success('Logout with success');
+
+        // dd($user->currentAccessToken(), $request->bearerToken());
+
+        $user = $request->user();
+
+        if (!$user) {
+            // Retorna 401 em JSON, em vez de erro 500
+            return ApiResponse::unauthorized('Usuário não autenticado ou token inválido.');
+        }
+
+        // Remove apenas o token atual
+        $user->currentAccessToken()->delete();
+
+        return ApiResponse::success('Logout realizado com sucesso');
+    }
 }
